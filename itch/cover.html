@@ -1,39 +1,57 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- itch.io cover, 630x500. Render at 2x: node fotografa.mjs with w 630, h 500, scale 2, png -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:630px;height:500px;background:#0a0a0a;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;position:relative}
-.shot{position:absolute;left:350px;top:70px;width:500px;border-radius:14px;overflow:hidden;
-  transform:perspective(900px) rotateY(-16deg) rotateZ(2deg);box-shadow:0 30px 60px rgba(0,0,0,.6);
-  border:1px solid #2e2e2e}
-.shot img{display:block;width:100%}
-.shot2{left:420px;top:262px;width:360px;transform:perspective(900px) rotateY(-16deg) rotateZ(-3deg)}
-.fade{position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a 0%,#0a0a0a 40%,rgba(10,10,10,.6) 64%,rgba(10,10,10,0) 85%)}
-.txt{position:absolute;left:40px;top:44px;width:300px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand img{width:64px;height:64px}
-.brand span{font-size:52px;font-weight:700;letter-spacing:-.045em}
-h1{margin-top:34px;font-size:38px;line-height:1.04;font-weight:700;letter-spacing:-.035em}
-p{margin-top:16px;font-size:17px;line-height:1.4;color:#c9c9c9}
-.chips{position:absolute;left:40px;bottom:38px;width:330px;display:flex;flex-wrap:wrap;gap:7px}
-.chip{display:flex;align-items:center;gap:7px;background:#171717;border:1px solid #2a2a2a;padding:6px 10px;font-size:13px;font-weight:500;color:#e6e6e6}
-.chip i{width:8px;height:8px;background:var(--c)}
+body{width:630px;height:500px;background:#0e0e11;color:#f4f4f6;font-family:Inter,system-ui,sans-serif;overflow:hidden;position:relative}
+/* the old machines, lined up on two shelves */
+.shelf{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:flex-end;gap:22px}
+.shelf img{height:var(--h,58px);width:auto;max-width:112px;object-fit:contain}
+.s1{top:34px}
+.s2{top:128px;gap:16px}
+.s2 img{max-width:90px}
+.s3{top:208px;opacity:.38}
+.s3 img{--h:40px}
+/* the four colours of the pad, as on the app icon */
+.strip{position:absolute;left:0;right:0;top:272px;height:8px;display:flex}
+.strip i{flex:1}
+.band{position:absolute;left:0;right:0;top:280px;bottom:0;background:#16161b;padding:34px 40px 0}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{width:78px;height:78px}
+.brand span{font-size:80px;font-weight:800;letter-spacing:-.05em;line-height:1}
+h1{margin-top:20px;font-size:31px;line-height:1.1;font-weight:600;letter-spacing:-.025em}
+p{margin-top:12px;font-size:17px;font-weight:500;color:#b4b4be}
+p b{color:#ec6512;font-weight:600}
 </style></head><body>
-<div class="shot"><img src="screenshots/2-p-snes.png"></div>
-<div class="shot shot2"><img src="screenshots/4-play-nox.png"></div>
-<div class="fade"></div>
-<div class="txt">
-  <div class="brand"><img src="../packaging/icons/retrove.png"><span>Retrove</span></div>
-  <h1>New games for old&nbsp;machines</h1>
-  <p>Thousands of retro homebrew games from itch.io, ready to play in your browser.</p>
+<div class="shelf s1">
+  <img src="../static/icons/trim/gb.png" style="--h:74px">
+  <img src="../static/icons/trim/c64.png" style="--h:66px">
+  <img src="../static/icons/trim/nes.png">
+  <img src="../static/icons/trim/zx-spectrum.png" style="--h:62px">
+  <img src="../static/icons/trim/md.png" style="--h:62px">
+  <img src="../static/icons/trim/a2600.png" style="--h:68px">
 </div>
-<div class="chips">
-  <span class="chip" style="--c:#d7263d"><i></i>ZX Spectrum</span>
-  <span class="chip" style="--c:#7b68ee"><i></i>Commodore 64</span>
-  <span class="chip" style="--c:#f26a2e"><i></i>Amiga</span>
-  <span class="chip" style="--c:#e5322a"><i></i>NES</span>
-  <span class="chip" style="--c:#2f6fdb"><i></i>Mega Drive</span>
-  <span class="chip" style="--c:#9bc53d"><i></i>Game Boy</span>
-  <span class="chip" style="--c:#555"><i></i>+18 more</span>
+<div class="shelf s2">
+  <img src="../static/icons/trim/amiga.png" style="--h:52px">
+  <img src="../static/icons/trim/gba.png" style="--h:54px">
+  <img src="../static/icons/trim/snes.png" style="--h:50px">
+  <img src="../static/icons/trim/cpc.png" style="--h:40px">
+  <img src="../static/icons/trim/sms.png" style="--h:46px">
+  <img src="../static/icons/trim/msx.png" style="--h:52px">
+</div>
+<div class="shelf s3">
+  <img src="../static/icons/trim/vic20.png">
+  <img src="../static/icons/trim/gg.png">
+  <img src="../static/icons/trim/pce.png">
+  <img src="../static/icons/trim/vb.png">
+  <img src="../static/icons/trim/ngp.png">
+  <img src="../static/icons/trim/ws.png">
+  <img src="../static/icons/trim/a7800.png">
+</div>
+<div class="strip"><i style="background:#d7263d"></i><i style="background:#f2b134"></i><i style="background:#2f9e44"></i><i style="background:#3b6fd4"></i></div>
+<div class="band">
+  <div class="brand"><img src="../static/retrove.svg" alt=""><span>Retrove</span></div>
+  <h1>New games for old machines</h1>
+  <p><b>21,000+</b> itch.io games for 23 machines, in your browser</p>
 </div>
 </body></html>
