@@ -1,0 +1,115 @@
+# Builds Retrove for Windows, macOS and Linux with PyInstaller, so players do
+# not need Python. Every run keeps the packages as downloadable artifacts; a
+# pushed tag such as v1.0.0 also prepares a draft release with them, to check
+# and publish by hand.
+name: Build packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.label }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+          - os: macos-latest          # Apple Silicon
+            label: macOS-AppleSilicon
+          - os: macos-15-intel        # older Intel Macs
+            label: macOS-Intel
+          # The oldest maintained Ubuntu, so the program also runs on older
+          # Linux systems (a newer build needs a newer glibc).
+          - os: ubuntu-22.04
+            label: Linux
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install PyInstaller
+        run: python -m pip install --upgrade pip pyinstaller certifi
+
+      - name: Version from tag
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: echo "RETROVE_VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Build
+        run: pyinstaller --noconfirm packaging/retrove.spec
+
+      # ---------------------------------------------------------------- Windows
+      - name: Test and package (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          python packaging/smoke_test.py dist/Retrove.exe
+          mkdir out
+          cp dist/Retrove.exe out/Retrove-Windows.exe
+
+      # ---------------------------------------------------------------- macOS
+      - name: Test and package (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          python packaging/smoke_test.py dist/Retrove.app/Contents/MacOS/Retrove
+          mkdir out
+          ditto -c -k --keepParent dist/Retrove.app "out/Retrove-${{ matrix.label }}.zip"
+          # the disk image with the drag-to-Applications window (packaging/dmg/)
+          python -m pip install dmgbuild
+          dmgbuild -s packaging/dmg/settings.py -D app=dist/Retrove.app -D dir=packaging/dmg \
+            "Retrove" "out/Retrove-${{ matrix.label }}.dmg"
+
+      # ---------------------------------------------------------------- Linux
+      - name: Test and package (Linux)
+        if: runner.os == 'Linux'
+        env:
+          APPIMAGE_EXTRACT_AND_RUN: "1"   # no FUSE needed on the build machine
+        run: |
+          python packaging/smoke_test.py dist/retrove/retrove
+          mkdir -p out AppDir/usr/bin
+          cp -a dist/retrove/. AppDir/usr/bin/
+          cp packaging/icons/retrove.png AppDir/retrove.png
+          cp packaging/retrove.desktop AppDir/retrove.desktop
+          printf '#!/bin/sh\nHERE="$(dirname "$(readlink -f "$0")")"\nexec "$HERE/usr/bin/retrove" "$@"\n' > AppDir/AppRun
+          chmod +x AppDir/AppRun
+          curl -fsSL -o appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x appimagetool
+          ARCH=x86_64 ./appimagetool AppDir out/Retrove-Linux-x86_64.AppImage
+          python packaging/smoke_test.py out/Retrove-Linux-x86_64.AppImage
+          tar -czf out/Retrove-Linux-x86_64.tar.gz -C dist retrove
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Retrove-${{ matrix.label }}
+          path: out/*
+          if-no-files-found: error
+
+  release:
+    name: Draft release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: files
+          merge-multiple: true
+      - name: Create draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          ls -la files
+          gh release create "$GITHUB_REF_NAME" files/* \
+            --repo "$GITHUB_REPOSITORY" --draft --generate-notes \
+            --title "Retrove $GITHUB_REF_NAME"
