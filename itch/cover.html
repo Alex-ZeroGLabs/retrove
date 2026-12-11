@@ -1,0 +1,39 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+body{width:630px;height:500px;background:#0a0a0a;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;position:relative}
+.shot{position:absolute;left:350px;top:70px;width:500px;border-radius:14px;overflow:hidden;
+  transform:perspective(900px) rotateY(-16deg) rotateZ(2deg);box-shadow:0 30px 60px rgba(0,0,0,.6);
+  border:1px solid #2e2e2e}
+.shot img{display:block;width:100%}
+.shot2{left:420px;top:262px;width:360px;transform:perspective(900px) rotateY(-16deg) rotateZ(-3deg)}
+.fade{position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a 0%,#0a0a0a 40%,rgba(10,10,10,.6) 64%,rgba(10,10,10,0) 85%)}
+.txt{position:absolute;left:40px;top:44px;width:300px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:64px;height:64px}
+.brand span{font-size:52px;font-weight:700;letter-spacing:-.045em}
+h1{margin-top:34px;font-size:38px;line-height:1.04;font-weight:700;letter-spacing:-.035em}
+p{margin-top:16px;font-size:17px;line-height:1.4;color:#c9c9c9}
+.chips{position:absolute;left:40px;bottom:38px;width:330px;display:flex;flex-wrap:wrap;gap:7px}
+.chip{display:flex;align-items:center;gap:7px;background:#171717;border:1px solid #2a2a2a;padding:6px 10px;font-size:13px;font-weight:500;color:#e6e6e6}
+.chip i{width:8px;height:8px;background:var(--c)}
+</style></head><body>
+<div class="shot"><img src="screenshots/2-p-snes.png"></div>
+<div class="shot shot2"><img src="screenshots/4-play-nox.png"></div>
+<div class="fade"></div>
+<div class="txt">
+  <div class="brand"><img src="../packaging/icons/retrove.png"><span>Retrove</span></div>
+  <h1>New games for old&nbsp;machines</h1>
+  <p>Thousands of retro homebrew games from itch.io, ready to play in your browser.</p>
+</div>
+<div class="chips">
+  <span class="chip" style="--c:#d7263d"><i></i>ZX Spectrum</span>
+  <span class="chip" style="--c:#7b68ee"><i></i>Commodore 64</span>
+  <span class="chip" style="--c:#f26a2e"><i></i>Amiga</span>
+  <span class="chip" style="--c:#e5322a"><i></i>NES</span>
+  <span class="chip" style="--c:#2f6fdb"><i></i>Mega Drive</span>
+  <span class="chip" style="--c:#9bc53d"><i></i>Game Boy</span>
+  <span class="chip" style="--c:#555"><i></i>+18 more</span>
+</div>
+</body></html>

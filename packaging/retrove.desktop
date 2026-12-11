@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Retrove
+Comment=New games for old machines, played in your browser
+Exec=retrove
+Icon=retrove
+Categories=Game;Emulator;
+Terminal=true

@@ -1,0 +1,193 @@
+/* Retrove — itch.io page theme. Colours of the app: red #d7263d, yellow #f2b134,
+   green #2f9e44, blue #3b6fd4; surfaces #0a0a0a / #141414 / #1c1c1c / #2a2a2a. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap");
+
+#wrapper {
+  background:
+    radial-gradient(900px 420px at 18% -80px, rgba(215, 38, 61, .16), transparent 70%),
+    radial-gradient(900px 420px at 82% -80px, rgba(59, 111, 212, .18), transparent 70%),
+    #0a0a0a;
+  padding: 28px 0 40px;
+}
+
+#wrapper .inner_column {
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  border: 1px solid #242424;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+}
+
+/* the four colours as a thin stripe under the banner */
+#wrapper .header { position: relative; }
+#wrapper .header::after {
+  content: "";
+  position: absolute; left: 0; right: 0; bottom: 0; height: 4px;
+  background: linear-gradient(90deg, #d7263d 0 25%, #f2b134 25% 50%, #2f9e44 50% 75%, #3b6fd4 75% 100%);
+}
+
+#wrapper .columns { padding-top: 10px; }
+
+/* ------------------------------------------------------------ description */
+#wrapper .formatted_description { font-size: 16px; line-height: 1.6; color: #d4d4d4; }
+#wrapper .formatted_description strong { color: #fff; font-weight: 600; }
+#wrapper .formatted_description a { color: #7ea6ff; text-decoration: none; border-bottom: 1px solid rgba(126, 166, 255, .35); }
+#wrapper .formatted_description a:hover { border-bottom-color: #7ea6ff; }
+#wrapper .formatted_description code {
+  background: #232323; border: 1px solid #2e2e2e; border-radius: 6px;
+  padding: 1px 6px; font-size: 13px; color: #fff;
+}
+
+#wrapper .formatted_description h2 {
+  display: flex; align-items: center; gap: 12px;
+  margin: 38px 0 14px;
+  font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: #fff;
+}
+#wrapper .formatted_description h2::before {
+  content: ""; flex: none; width: 18px; height: 18px;
+  background:
+    linear-gradient(#d7263d, #d7263d) 0 0 / 8px 8px no-repeat,
+    linear-gradient(#f2b134, #f2b134) 10px 0 / 8px 8px no-repeat,
+    linear-gradient(#2f9e44, #2f9e44) 0 10px / 8px 8px no-repeat,
+    linear-gradient(#3b6fd4, #3b6fd4) 10px 10px / 8px 8px no-repeat;
+}
+
+/* headline and lead paragraph */
+#wrapper .formatted_description > h2:first-child {
+  display: block; margin: 8px 0 14px;
+  font-size: 34px; line-height: 1.08; font-weight: 800; letter-spacing: -.035em;
+}
+#wrapper .formatted_description > h2:first-child::before { display: none; }
+#wrapper .formatted_description > h2:first-child + p { font-size: 18px; line-height: 1.55; color: #e6e6e6; }
+#wrapper .formatted_description > h2:first-child + p + p {
+  display: inline-block; margin-top: 2px;
+  padding: 8px 14px; border-radius: 999px;
+  background: rgba(47, 158, 68, .14); border: 1px solid rgba(47, 158, 68, .4);
+  color: #9fe0ad; font-weight: 500; font-size: 15px;
+}
+
+/* How it works: three numbered steps */
+#wrapper .formatted_description ol {
+  list-style: none; counter-reset: step; padding: 0; margin: 0;
+  display: grid; gap: 10px;
+}
+#wrapper .formatted_description ol li {
+  counter-increment: step; position: relative;
+  margin: 0; padding: 16px 18px 16px 70px;
+  background: #1a1a1a; border: 1px solid #262626; border-radius: 14px;
+}
+#wrapper .formatted_description ol li::before {
+  content: counter(step);
+  position: absolute; left: 18px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 17px; color: #fff; background: #d7263d;
+}
+#wrapper .formatted_description ol li:nth-child(2)::before { background: #f2b134; color: #1a1a1a; }
+#wrapper .formatted_description ol li:nth-child(3)::before { background: #2f9e44; }
+
+/* every bulleted list: coloured squares instead of dots */
+#wrapper .formatted_description ul { list-style: none; padding: 0; margin: 0; }
+#wrapper .formatted_description ul li { position: relative; padding-left: 22px; margin: 7px 0; }
+#wrapper .formatted_description ul li::before {
+  content: ""; position: absolute; left: 2px; top: .62em;
+  width: 8px; height: 8px; background: #3b6fd4;
+}
+#wrapper .formatted_description ul li:nth-child(4n+1)::before { background: #d7263d; }
+#wrapper .formatted_description ul li:nth-child(4n+2)::before { background: #f2b134; }
+#wrapper .formatted_description ul li:nth-child(4n+3)::before { background: #2f9e44; }
+
+/* Features: a grid of small cards */
+#wrapper .formatted_description ul:nth-of-type(1) {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+}
+#wrapper .formatted_description ul:nth-of-type(1) li {
+  margin: 0; padding: 14px 14px 14px 36px;
+  background: #1a1a1a; border: 1px solid #262626; border-radius: 12px;
+  font-size: 15px; line-height: 1.45;
+}
+#wrapper .formatted_description ul:nth-of-type(1) li::before { left: 15px; top: 21px; }
+#wrapper .formatted_description ul:nth-of-type(1) li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Platforms paragraph as a panel */
+#wrapper .formatted_description ul:nth-of-type(1) + h2 + p {
+  padding: 16px 18px; background: #1a1a1a; border: 1px solid #262626; border-radius: 14px;
+  font-size: 15px;
+}
+
+/* Install: one card per system, with a coloured edge */
+#wrapper .formatted_description ul:nth-of-type(2) { display: grid; gap: 10px; }
+#wrapper .formatted_description ul:nth-of-type(2) li {
+  margin: 0; padding: 14px 16px;
+  background: #1a1a1a; border: 1px solid #262626; border-left: 4px solid #3b6fd4; border-radius: 12px;
+  font-size: 15px;
+}
+#wrapper .formatted_description ul:nth-of-type(2) li::before { display: none; }
+#wrapper .formatted_description ul:nth-of-type(2) li:nth-child(1) { border-left-color: #3b6fd4; }
+#wrapper .formatted_description ul:nth-of-type(2) li:nth-child(2) { border-left-color: #d7263d; }
+#wrapper .formatted_description ul:nth-of-type(2) li:nth-child(3) { border-left-color: #f2b134; }
+#wrapper .formatted_description ul:nth-of-type(2) + p { font-size: 14px; color: #a6a6a6; }
+
+/* Good to know: a soft warning box */
+#wrapper .formatted_description ul:nth-of-type(4) {
+  padding: 12px 16px; border-radius: 14px;
+  background: rgba(242, 177, 52, .08); border: 1px solid rgba(242, 177, 52, .3);
+}
+
+/* Credits: quieter */
+#wrapper .formatted_description > p:last-child { font-size: 14px; color: #9a9a9a; }
+
+/* ------------------------------------------------------------ downloads */
+#wrapper .uploads h2,
+#wrapper .game_comments_widget h2 { font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: #fff; }
+#wrapper .upload_list_widget .upload {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px; background: #1a1a1a; border: 1px solid #262626; border-radius: 14px;
+}
+#wrapper .upload_list_widget .upload .info_column { padding-left: 0; }
+#wrapper .upload .upload_name { white-space: normal; overflow: visible; }
+#wrapper .upload .upload_name .name { color: #fff; font-weight: 600; white-space: normal; overflow: visible; text-overflow: clip; }
+#wrapper .upload .file_size { color: #8a8a8a; }
+
+#wrapper .button,
+#wrapper .button.download_btn,
+#wrapper .button.buy_btn {
+  background: #2f6fe0; border: 0; border-radius: 10px; color: #fff;
+  font-family: inherit; font-weight: 600; text-shadow: none; box-shadow: 0 6px 18px rgba(47, 111, 224, .35);
+  transition: transform .15s ease, background .15s ease;
+}
+#wrapper .button:hover { background: #3b7cf0; transform: translateY(-1px); }
+
+/* ------------------------------------------------------------ side column */
+#wrapper .screenshot_list a { display: block; margin-bottom: 12px; }
+#wrapper .screenshot_list img {
+  border-radius: 12px; border: 1px solid #262626;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  transition: transform .2s ease, border-color .2s ease;
+}
+#wrapper .screenshot_list a:hover img { transform: translateY(-2px) scale(1.01); border-color: #3b6fd4; }
+
+/* ------------------------------------------------------------ more information */
+#wrapper .more_information_toggle .toggle_info_btn { color: #7ea6ff; font-weight: 600; }
+#wrapper .game_info_panel_widget table {
+  border-collapse: separate; border-spacing: 0; width: 100%;
+  background: #1a1a1a; border: 1px solid #262626; border-radius: 12px; overflow: hidden;
+}
+#wrapper .game_info_panel_widget td { padding: 9px 12px; border-top: 1px solid #232323; font-size: 14px; }
+#wrapper .game_info_panel_widget tr:first-child td { border-top: 0; }
+#wrapper .game_info_panel_widget td:first-child { color: #8a8a8a; width: 120px; }
+
+/* ------------------------------------------------------------ comments */
+#wrapper .game_comments_widget .click_input,
+#wrapper .game_comments_widget textarea {
+  background: #1a1a1a; border: 1px solid #2a2a2a; border-radius: 10px; color: #e6e6e6;
+}
+
+/* ------------------------------------------------------------ small screens */
+@media (max-width: 640px) {
+  #wrapper { padding: 0; }
+  #wrapper .inner_column { border-radius: 0; border-left: 0; border-right: 0; }
+  #wrapper .formatted_description > h2:first-child { font-size: 28px; }
+  #wrapper .formatted_description ul:nth-of-type(1) { grid-template-columns: 1fr; }
+  #wrapper .formatted_description ul:nth-of-type(1) li:last-child:nth-child(odd) { grid-column: auto; }
+}

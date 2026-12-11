@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+data/
+build/
+dist/
+out/
+AppDir/
+appimagetool
+.DS_Store
+.taste-skill/
+# pictures of the store page while it was a draft
+itch/itch-page-*.jpg

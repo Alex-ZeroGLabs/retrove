@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Retrove</title>
+<link rel="icon" href="/retrove.svg" type="image/svg+xml">
+<link rel="icon" href="/retrove.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="/retrove.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+  <aside class="rail" id="rail">
+    <a class="brand" href="#/">
+      <img class="brand-mark" src="/retrove.svg" alt="" width="34" height="34">
+      <span class="brand-name">Retrove</span>
+    </a>
+    <nav class="rail-nav" id="platformNav" aria-label="Platforms"></nav>
+  </aside>
+
+  <main class="main" id="main">
+    <!-- Home -->
+    <section class="view" id="homeView" hidden>
+      <div class="topbar">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="globalSearch" type="search" data-i18n-placeholder="home.search" data-i18n-label="home.search" autocomplete="off">
+        </label>
+      </div>
+      <div id="globalResults"></div>
+      <div class="featured" id="featured">
+        <div class="hero" id="hero">
+          <div class="hero-bg" id="heroBg"></div>
+          <div class="hero-art" id="heroArt"></div>
+          <div class="hero-text">
+            <span class="hero-plat" id="heroPlat"></span>
+            <h1 id="heroTitle" data-i18n="brand.tagline"></h1>
+            <p id="heroText" data-i18n="home.lede"></p>
+            <div class="actions" id="heroActions"></div>
+          </div>
+        </div>
+        <div class="pick-list" id="pickList" role="tablist" data-i18n-label="home.featured"></div>
+      </div>
+      <div id="homeShelves"></div>
+      <div class="row-head" id="platforms">
+        <h2 data-i18n="home.platforms"></h2>
+        <p id="introStat"></p>
+      </div>
+      <div class="plat-grid" id="platTiles"></div>
+    </section>
+
+    <!-- One platform -->
+    <section class="view" id="platformView" hidden>
+      <header class="plat-head" id="platHead">
+        <div>
+          <div class="plat-title" id="platTitle"><img id="platIcon" class="plat-icon" alt="" height="64"><img id="platLogo" class="plat-logo" alt="" hidden><h1 id="platName"></h1></div>
+          <p class="plat-meta" id="platMeta"></p>
+        </div>
+        <div class="toolbar">
+          <label class="search">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="platSearch" type="search" data-i18n-placeholder="plat.search" data-i18n-label="plat.search" autocomplete="off">
+          </label>
+          <div class="seg" role="group" aria-label="Sort">
+            <button data-sort="new" type="button" data-i18n="sort.new"></button>
+            <button data-sort="az" type="button" data-i18n="sort.az"></button>
+          </div>
+          <div class="seg" role="group" aria-label="Price">
+            <button data-filter="free" type="button" data-i18n="filter.free"></button>
+            <button data-filter="all" type="button" data-i18n="filter.all"></button>
+          </div>
+          <button class="btn ghost" id="refreshBtn" type="button" title="Check itch.io for new games">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+            <span data-i18n="plat.refresh"></span>
+          </button>
+        </div>
+        <p class="sync-note" id="syncNote" hidden></p>
+      </header>
+      <div class="grid" id="grid"></div>
+      <div class="sentinel" id="sentinel"><span class="loader" aria-hidden="true"></span><span id="sentinelText"></span></div>
+    </section>
+    <button class="to-top" id="toTop" type="button" data-i18n-label="list.toTop" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+    </button>
+  </main>
+</div>
+
+<!-- Game sheet -->
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></article>
+</div>
+
+<!-- Player -->
+<div class="player" id="player" hidden>
+  <div class="player-bar">
+    <button class="icon-btn" id="playerClose" type="button" data-i18n-label="player.close">
+      <svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <div class="player-title"><strong id="playerTitle"></strong><span id="playerSub"></span></div>
+    <button class="icon-btn" id="playerFull" type="button" data-i18n-label="player.fullscreen">
+      <svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+    </button>
+  </div>
+  <div class="player-stage" id="playerStage"></div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/i18n.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
