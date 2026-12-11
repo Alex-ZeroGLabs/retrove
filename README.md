@@ -98,3 +98,8 @@ Platform icons from [retro-game-console-icons](https://github.com/KyleBing/retro
 by KyleBing (CC-BY 4.0; Jaguar, ZX81 and ZX Spectrum Next drawn for Retrove).
 In-browser emulation by [EmulatorJS](https://emulatorjs.org) (libretro cores) and
 [WebMSX](https://webmsx.org). Retrove is not affiliated with itch.io.
+
+## License
+
+Retrove's code is released under the [MIT License](LICENSE). The platform icons and logos
+keep their own terms (see Credits), and the games belong to their authors.
