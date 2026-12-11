@@ -8,7 +8,7 @@ downloaded the first time you press Play.
 
 ![Retrove home screen](itch/screenshots-v2/01_home.png)
 
-* **24 platforms**: the computers and consoles of the 8- and 16-bit years, from the ZX Spectrum and C64 to the Mega Drive and Game Boy.
+* **23 platforms**: the computers and consoles of the 8- and 16-bit years, from the ZX Spectrum and C64 to the Mega Drive and Game Boy.
 * **Thousands of games**, always up to date: the lists are read from itch.io, newest first or A–Z, with search.
 * **Play in the browser**: the right emulator and the right file are picked for you, downloaded only when you press Play.
 * **Honest lists**: games that only look retro but have no file for the machine (PC, phone or browser games) are marked.
