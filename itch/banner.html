@@ -1,21 +1,37 @@
 <!doctype html><html><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- itch.io header, 960x220. Render at 2x (1920x440). The page CSS adds the four-colour stripe under it. -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;800&display=swap" rel="stylesheet">
 <style>
 *{margin:0;box-sizing:border-box}
-body{width:960px;height:220px;background:#0a0a0a;color:#fff;font-family:Inter,system-ui,sans-serif;overflow:hidden;position:relative}
-.strip{position:absolute;right:-150px;top:-30px;display:flex;gap:12px;transform:rotate(-6deg)}
-.strip img{height:150px;border-radius:8px;border:1px solid #2e2e2e}
-.row2{top:132px;right:-90px}
-.fade{position:absolute;inset:0;background:linear-gradient(90deg,#0a0a0a 0%,#0a0a0a 38%,rgba(10,10,10,.5) 60%,rgba(10,10,10,.1) 100%)}
-.txt{position:absolute;left:36px;top:50%;transform:translateY(-50%)}
-.brand{display:flex;align-items:center;gap:16px}
-.brand img{width:76px;height:76px}
-.brand span{font-size:64px;font-weight:700;letter-spacing:-.045em}
-p{margin-top:10px;font-size:20px;color:#c9c9c9;letter-spacing:-.01em}
+body{width:960px;height:220px;background:#0e0e11;color:#f4f4f6;font-family:Inter,system-ui,sans-serif;overflow:hidden;position:relative}
+.txt{position:absolute;left:40px;top:50%;transform:translateY(-50%)}
+.brand{display:flex;align-items:center;gap:18px}
+.brand img{width:78px;height:78px}
+.brand span{font-size:72px;font-weight:800;letter-spacing:-.05em;line-height:1}
+p{margin-top:14px;font-size:24px;font-weight:500;color:#b4b4be;letter-spacing:-.01em}
+/* the old machines, on two shelves */
+.shelves{position:absolute;right:36px;top:0;bottom:0;width:410px;display:flex;flex-direction:column;justify-content:center;gap:22px}
+.shelf{display:flex;justify-content:space-between;align-items:flex-end}
+.shelf img{height:var(--h,52px);width:auto;max-width:86px;object-fit:contain}
 </style></head><body>
-<div class="strip"><img src="screenshots/1-play-vector.png"><img src="screenshots/3-game-vector.png"></div>
-<div class="strip row2"><img src="screenshots/4-play-nox.png"><img src="screenshots/5-p-c64.png"></div>
-<div class="fade"></div>
-<div class="txt"><div class="brand"><img src="../packaging/icons/retrove.png"><span>Retrove</span></div>
-<p>New games for old machines, played in your browser.</p></div>
+<div class="txt">
+  <div class="brand"><img src="../static/retrove.svg" alt=""><span>Retrove</span></div>
+  <p>New games for old machines</p>
+</div>
+<div class="shelves">
+  <div class="shelf">
+    <img src="../static/icons/trim/gb.png" style="--h:66px">
+    <img src="../static/icons/trim/c64.png" style="--h:60px">
+    <img src="../static/icons/trim/nes.png" style="--h:44px">
+    <img src="../static/icons/trim/zx-spectrum.png" style="--h:54px">
+    <img src="../static/icons/trim/md.png" style="--h:54px">
+  </div>
+  <div class="shelf">
+    <img src="../static/icons/trim/amiga.png" style="--h:44px">
+    <img src="../static/icons/trim/gba.png" style="--h:48px">
+    <img src="../static/icons/trim/snes.png" style="--h:42px">
+    <img src="../static/icons/trim/sms.png" style="--h:40px">
+    <img src="../static/icons/trim/a2600.png" style="--h:58px">
+  </div>
+</div>
 </body></html>
