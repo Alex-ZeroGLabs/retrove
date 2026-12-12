@@ -157,7 +157,8 @@
 #wrapper .button:hover { background: #f7812e; transform: translateY(-1px); }
 
 /* ------------------------------------------------------------ side column */
-#wrapper .screenshot_list a { display: block; margin-bottom: 12px; }
+/* no display:block on the links: on phones itch lays them out as a horizontal
+   scrolling strip, and block links would stack them in a column */
 #wrapper .screenshot_list img {
   border-radius: 12px; border: 1px solid #262626;
   box-shadow: 0 10px 30px rgba(0, 0, 0, .45);
